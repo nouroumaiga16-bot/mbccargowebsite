@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>OCTO POP — source vidéo</title>
+<!-- Source de la vidéo motion design. Rendu image par image via window.render(t). -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0; background:#000;}
+  #stage{position:relative; width:1080px; height:1920px; overflow:hidden; background:#FF4FA3; font-family:'Archivo Black',sans-serif; color:#14121F;}
+  .layer{position:absolute; inset:0;}
+  #rays{position:absolute; left:50%; top:42%; width:4200px; height:4200px; margin:-2100px 0 0 -2100px;
+    background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.22) 0deg 6deg, transparent 6deg 15deg);}
+  #dots{background-image:radial-gradient(rgba(20,18,31,.16) 3px, transparent 3.5px); background-size:24px 24px;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 75%); mask-image:linear-gradient(180deg,transparent 0%,#000 75%);}
+  #fx{position:absolute; inset:0;}
+  #main{position:absolute; left:90px; top:0; width:900px; height:1215px;}
+  #swing{width:100%; height:100%; transform-origin:50% 0;}
+  #spin{width:100%; height:100%; transform-origin:50% 50%;}
+  .watch{width:100%; height:100%; overflow:visible; display:block; filter:drop-shadow(22px 28px 0 rgba(20,18,31,.9));}
+  .watch .f-case{fill:var(--case);} .watch .s-case{stroke:var(--case);}
+  .watch .f-cased{fill:var(--cased);}
+  .watch .f-bezel{fill:var(--bezel); stroke:var(--bezel);}
+  .watch .f-dial{fill:var(--dial);}
+  .watch .f-hand{fill:var(--hand);}
+  .watch .s-sec{stroke:var(--sec);} .watch .f-sec{fill:var(--sec);}
+  .watch .f-sub{fill:var(--sub);}
+  .watch .f-strap{fill:var(--strap);}
+  .watch .f-keeper{fill:var(--keeper);}
+  .watch .f-crown{fill:var(--crown);}
+  .watch .sub{display:none;} .watch.has-sub .sub{display:inline;} .watch.has-sub .i6{display:none;}
+  .txt{position:absolute; left:0; right:0; text-align:center; line-height:.95; white-space:nowrap;}
+  .big{color:#fff; -webkit-text-stroke:6px #14121F; paint-order:stroke fill; text-shadow:10px 10px 0 #14121F;}
+  .ch{display:inline-block; will-change:transform;}
+  .pill{display:inline-block; font-family:'Space Grotesk',sans-serif; font-weight:700; letter-spacing:.14em; background:#14121F; color:#FFD23F; padding:16px 28px; border-radius:8px; font-size:44px;}
+  #grid{position:absolute; left:60px; right:60px; top:440px; display:grid; grid-template-columns:1fr 1fr; gap:24px 40px;}
+  #grid .cell{height:330px; display:grid; place-items:center;}
+  #grid .watch{width:300px; height:315px; filter:drop-shadow(12px 14px 0 rgba(20,18,31,.9));}
+  #wa{position:absolute; left:50%; top:1430px; transform:translateX(-50%); display:flex; align-items:center; gap:24px; background:#25D366; border:7px solid #14121F; box-shadow:14px 14px 0 #14121F; border-radius:999px; padding:28px 54px; font-size:66px; white-space:nowrap;}
+  #wa svg{width:84px; height:84px;}
+  .foot{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:44px;}
+  #nameTag{font-size:120px;}
+  #counter{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:46px; letter-spacing:.2em;}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <pattern id="waffle" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="7" height="7" rx="1" fill="#fff" opacity=".14"/>
+      <rect x="0" y="0" width="9" height="1" fill="#000" opacity=".08"/>
+      <rect x="0" y="0" width="1" height="9" fill="#000" opacity=".08"/>
+    </pattern>
+    <radialGradient id="dialShade" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+    <clipPath id="dialClip"><circle r="100"/></clipPath>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div class="layer" id="bg"></div>
+  <div class="layer" id="wipe"></div>
+  <div id="rays"></div>
+  <div class="layer" id="dots"></div>
+
+  <div id="grid"></div>
+
+  <div id="main"><div id="swing"><div id="spin"></div></div></div>
+
+  <!-- textes -->
+  <div class="txt big" id="t1" style="top:1420px; font-size:210px">OCTO POP</div>
+  <div class="txt" id="t1b" style="top:1680px"><span class="pill">LA MONTRE 2-EN-1</span></div>
+  <div class="txt" id="t2a" style="top:1330px; font-size:90px">ELLE SE PORTE</div>
+  <div class="txt big" id="t2" style="top:1450px; font-size:260px">AU COU</div>
+  <div class="txt" id="t3a" style="top:1330px; font-size:110px">…OU AU</div>
+  <div class="txt big" id="t3" style="top:1470px; font-size:240px">POIGNET</div>
+  <div class="txt" id="t3b" style="top:1740px"><span class="pill">EN UN CLIC</span></div>
+  <div class="txt" id="t4a" style="top:110px"><span class="pill" style="font-size:52px">8 COLORIS POP</span></div>
+  <div class="txt big" id="nameTag" style="top:1520px">ROSE SOLEIL</div>
+  <div class="txt" id="counter" style="top:1700px">01 / 08</div>
+  <div class="txt big" id="t5" style="top:110px; font-size:150px">CHOISIS</div>
+  <div class="txt big" id="t5b" style="top:270px; font-size:120px">LA TIENNE</div>
+  <div class="txt" id="t6a" style="top:1010px; font-size:120px">COMMANDE</div>
+  <div class="txt big" id="t6" style="top:1140px; font-size:150px">SUR WHATSAPP</div>
+  <div id="wa"><svg viewBox="0 0 24 24"><path fill="#14121F" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.4 3.6C18.2 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>+1 418 812-9289</div>
+  <div class="txt foot" id="t6b" style="top:1680px">MBC CARGO · Livraison Afrique de l'Ouest</div>
+  <div class="txt foot" id="t6c" style="top:1760px; font-size:38px; opacity:.8">Prix &amp; disponibilité sur WhatsApp</div>
+
+  <canvas id="fx" width="1080" height="1920"></canvas>
+</div>
+
+<script>
+const RAINBOW = ['#E63946','#2A9D8F','#F4A261','#3A86FF','#8338EC','#FFBE0B','#06D6A0','#FF006E'];
+const P = [
+  {name:'ROSE SOLEIL',   case:'#F47FA6', bezel:'#FFD23F', dial:'#3FD3C3', screw:'#1B1B2F', ind:'#FFD23F', hand:'#1B1B2F', sec:'#F47FA6', sub:'#F47FA6', strap:'#F47FA6', keeper:'#FFD23F', crown:'#FFD23F', bg:'#FFD23F'},
+  {name:'BLEU LAGON',    case:'#2D3E8C', bezel:'#8FD3F4', dial:'#3D6FD6', screw:'#5FB6EE', ind:'#E6F4FF', hand:'#E6F4FF', sec:'#8FD3F4', sub:'#8FD3F4', strap:'#22306E', keeper:'#8FD3F4', crown:'#8FD3F4', bg:'#8FD3F4'},
+  {name:'ROUGE CORAIL',  case:'#F8C6CF', bezel:'#E23B3B', dial:'#F9D0D4', screw:'#FFFFFF', ind:'#E23B3B', hand:'#B3202A', sec:'#E23B3B', sub:null, strap:'#F8C6CF', keeper:'#E23B3B', crown:'#E23B3B', bg:'#FF8FA3'},
+  {name:'BLANC PRISME',  case:'#F1EEE8', bezel:'#FFFFFF', dial:'#F7F5F1', screw:RAINBOW, ind:RAINBOW, hand:'#9AA3AE', sec:'#3A86FF', sub:null, strap:'#EAE6DF', keeper:'#FFFFFF', crown:'#F1EEE8', bg:'#B9A8FF'},
+  {name:'MARINE ORANGE', case:'#1E2A5A', bezel:'#24316B', dial:'#2A3A85', screw:'#FF8A3D', ind:'#FF8A3D', hand:'#FF8A3D', sec:'#FF8A3D', sub:null, strap:'#1E2A5A', keeper:'#FF8A3D', crown:'#2A3A85', bg:'#FF9F5A'},
+  {name:'NOIR & BLANC',  case:'#151515', bezel:'#F5F5F5', dial:'#1D1D1F', screw:'#151515', ind:'#F5F5F5', hand:'#F5F5F5', sec:'#FF4FA3', sub:null, strap:'#151515', keeper:'#F5F5F5', crown:'#F5F5F5', bg:'#FF4FA3'},
+  {name:'MENTHE CIEL',   case:'#C9F2B5', bezel:'#A9CDEA', dial:'#E6F7EA', screw:'#F4D35E', ind:'#7FA6C9', hand:'#5C86AE', sec:'#F4A261', sub:null, strap:'#C9F2B5', keeper:'#A9CDEA', crown:'#A9CDEA', bg:'#3FD3C3'},
+  {name:'VERT POP',      case:'#2FA84F', bezel:'#3BBE5D', dial:'#2E9E4B', screw:'#E9F58C', ind:'#E9F58C', hand:'#E9F58C', sec:'#FFD23F', sub:null, strap:'#2A9446', keeper:'#E9F58C', crown:'#3BBE5D', bg:'#7EE29A'},
+];
+
+/* ---------- montre SVG ---------- */
+const rad = d => d*Math.PI/180;
+const oct = R => Array.from({length:8},(_,k)=>{const a=rad(22.5+45*k);return `${(R*Math.cos(a)).toFixed(1)},${(R*Math.sin(a)).toFixed(1)}`}).join(' ');
+const hex = (cx,cy,r) => Array.from({length:6},(_,k)=>{const a=rad(60*k);return `${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`}).join(' ');
+function watchMarkup(compact){
+  const vb = compact ? '-200 -210 400 420' : '-200 -270 400 540';
+  let screws='', ind='', ribs='';
+  for (let k=0;k<8;k++){const a=rad(22.5+45*k); screws+=`<polygon points="${hex(121*Math.cos(a),121*Math.sin(a),7.5)}" style="fill:var(--s${k})" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>`;}
+  for (let h=0;h<12;h++){const c=`style="fill:var(--i${h})"`; ind+= h===0?`<rect x="-9" y="-92" width="6" height="24" rx="3" ${c}/><rect x="3" y="-92" width="6" height="24" rx="3" ${c}/>`:`<rect class="${h===6?'i6':''}" x="-3" y="-92" width="6" height="20" rx="3" transform="rotate(${h*30})" ${c}/>`;}
+  for (let i=0;i<4;i++) ribs+=`<rect x="-60" y="${-250+i*30}" width="120" height="6" rx="3" fill="#000" opacity=".1"/><rect x="-60" y="${148+i*30}" width="120" height="6" rx="3" fill="#000" opacity=".1"/>`;
+  return `<svg class="watch" viewBox="${vb}">
+    <g class="strap" transform="scale(1 0)">
+      <rect class="f-strap" x="-92" y="-290" width="184" height="170" rx="28"/><rect class="f-strap" x="-92" y="120" width="184" height="170" rx="28"/>${ribs}
+      <rect class="f-keeper" x="-70" y="-176" width="22" height="18" rx="4"/><rect class="f-keeper" x="48" y="-176" width="22" height="18" rx="4"/>
+      <rect class="f-keeper" x="-70" y="158" width="22" height="18" rx="4"/><rect class="f-keeper" x="48" y="158" width="22" height="18" rx="4"/>
+    </g>
+    <g class="pocket">
+      <g class="lanyard" ${compact?'style="display:none"':''}><rect class="f-strap" x="-11" y="-900" width="22" height="704" rx="4"/>
+      <line x1="0" y1="-900" x2="0" y2="-200" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 6"/></g>
+      <rect class="s-case" x="-27" y="-214" width="54" height="42" rx="15" fill="none" stroke-width="11"/>
+    </g>
+    <g class="crown"><rect class="f-crown" x="-15" y="-190" width="30" height="24" rx="6" stroke="rgba(0,0,0,.25)" stroke-width="2"/><rect class="f-cased" x="-10" y="-170" width="20" height="10"/></g>
+    <polygon class="f-case s-case" points="${oct(162)}" stroke-width="22" stroke-linejoin="round"/>
+    <polygon points="${oct(162)}" fill="url(#gloss)" stroke="url(#gloss)" stroke-width="22" stroke-linejoin="round" opacity=".7"/>
+    <polygon class="f-bezel" points="${oct(138)}" stroke-width="12" stroke-linejoin="round"/>
+    <polygon points="${oct(138)}" fill="url(#gloss)" opacity=".55"/>
+    ${screws}
+    <circle r="106" class="f-cased" opacity=".55"/><circle r="100" class="f-dial"/><circle r="100" fill="url(#waffle)"/>
+    <g>${ind}</g>
+    <g class="sub" transform="translate(0 48)"><circle r="21" class="f-sub" stroke="rgba(0,0,0,.18)" stroke-width="2"/><circle r="21" fill="url(#waffle)"/>
+      <line class="h-sub" x1="0" y1="4" x2="0" y2="-17" stroke="#1B1B2F" stroke-width="2.4" stroke-linecap="round"/><circle r="3" fill="#1B1B2F"/></g>
+    <rect class="h-hour f-hand" x="-4.5" y="-54" width="9" height="66" rx="4.5" stroke="rgba(0,0,0,.2)"/>
+    <rect class="h-min f-hand" x="-3.5" y="-84" width="7" height="96" rx="3.5" stroke="rgba(0,0,0,.2)"/>
+    <line class="h-sec s-sec" x1="0" y1="22" x2="0" y2="-92" stroke-width="2.4" stroke-linecap="round"/>
+    <circle r="7" class="f-hand"/><circle r="3" class="f-sec"/>
+    <circle r="100" fill="url(#dialShade)"/>
+    <g clip-path="url(#dialClip)"><path d="M-120 -10 L20 -130 L60 -130 L-80 -10 Z" fill="#fff" opacity=".13"/></g>
+  </svg>`;
+}
+function shade(h,a){const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(v*(1+a))));return '#'+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('');}
+function applyPalette(svg,p){
+  if (svg._p===p) return; svg._p=p; const s=svg.style;
+  ['case','bezel','dial','hand','sec','strap','keeper','crown'].forEach(k=>s.setProperty('--'+k,p[k]));
+  s.setProperty('--cased',shade(p.case,-.28)); s.setProperty('--sub',p.sub||p.dial);
+  for(let k=0;k<8;k++) s.setProperty('--s'+k,Array.isArray(p.screw)?p.screw[k]:p.screw);
+  for(let k=0;k<12;k++) s.setProperty('--i'+k,Array.isArray(p.ind)?p.ind[k%8]:p.ind);
+  svg.classList.toggle('has-sub',!!p.sub);
+}
+function parts(svg){return {svg, strap:svg.querySelector('.strap'), pocket:svg.querySelector('.pocket'), crown:svg.querySelector('.crown'),
+  h:svg.querySelector('.h-hour'), m:svg.querySelector('.h-min'), s:svg.querySelector('.h-sec'), sub:svg.querySelector('.h-sub')};}
+function setForm(w, strapK, pocketK, crownDeg){
+  w.strap.setAttribute('transform',`scale(1 ${strapK.toFixed(4)})`);
+  w.pocket.setAttribute('transform',`translate(0 ${(-(1-pocketK)*90).toFixed(2)})`); w.pocket.setAttribute('opacity',pocketK.toFixed(3));
+  w.crown.setAttribute('transform',`rotate(${crownDeg.toFixed(2)})`);
+}
+
+/* ---------- build ---------- */
+document.getElementById('spin').innerHTML = watchMarkup(false);
+const MW = parts(document.querySelector('#spin .watch'));
+const grid = document.getElementById('grid'); const GW = [];
+P.forEach((p,i)=>{const c=document.createElement('div'); c.className='cell'; c.innerHTML=watchMarkup(true); grid.appendChild(c);
+  const w=parts(c.firstElementChild); applyPalette(w.svg,p); setForm(w, 0, 1, 0); w.cell=c; GW.push(w);});
+function fit(el){ const w=()=>{const r=document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width;}; let fs=parseFloat(getComputedStyle(el).fontSize); while(w()>960 && fs>30){ fs-=3; el.style.fontSize=fs+'px'; } }
+const all = [MW, ...GW];
+document.querySelectorAll('.big, #t2a, #t3a, #t6a').forEach(el=>{
+  if (el.id==='nameTag') return;
+  el.innerHTML = el.textContent.split('').map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');
+});
+document.querySelectorAll('.txt').forEach(fit);
+
+/* ---------- easing ---------- */
+const cl = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const seg = (t,a,b)=>cl((t-a)/(b-a));
+const eOut = x=>1-Math.pow(1-x,3);
+const eInOut = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eBack = x=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);};
+const eInBack = x=>{const c1=1.7,c3=c1+1;return c3*x*x*x-c1*x*x;};
+const eElastic = x=>x===0?0:x===1?1:Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+
+/* ---------- textes animés lettre par lettre ---------- */
+function letters(id, t, tin, tout, stagger=.045){
+  const el=document.getElementById(id); const chs=el.querySelectorAll('.ch');
+  if (t<tin-0.01 || t>tout+0.6){el.style.visibility='hidden';return;} el.style.visibility='visible';
+  if (!chs.length){ block(el,t,tin,tout); return; }
+  chs.forEach((c,i)=>{
+    const pi=eBack(seg(t,tin+i*stagger,tin+i*stagger+.45)), po=eInBack(seg(t,tout+i*.02,tout+i*.02+.3));
+    c.style.transform=`translateY(${((1-pi)*160 - po*220).toFixed(1)}px) scale(${(.2+.8*pi).toFixed(3)}) rotate(${((1-pi)*18).toFixed(1)}deg)`;
+    c.style.opacity=(cl(pi*3)*(1-po)).toFixed(3);
+  });
+}
+function block(el,t,tin,tout){
+  if (typeof el==='string') el=document.getElementById(el);
+  if (t<tin-0.01 || t>tout+0.5){el.style.visibility='hidden';return;} el.style.visibility='visible';
+  const pi=eBack(seg(t,tin,tin+.45)), po=eInBack(seg(t,tout,tout+.3));
+  el.style.transform=`translateY(${((1-pi)*120-po*160).toFixed(1)}px) scale(${(.3+.7*pi).toFixed(3)})`;
+  el.style.opacity=(cl(pi*2)*(1-po)).toFixed(3);
+}
+
+/* ---------- fond : couleur + volet octogonal ---------- */
+const BG = [ // [t début, couleur, durée volet]
+  [0,'#FF4FA3',0],[5.5,'#8FD3F4',.55],
+  ...P.map((p,i)=>[9+i*0.6, p.bg, i===0?.5:.32]),
+  [13.8,'#FFF8EC',.5],[16.3,'#FFD23F',.55],
+];
+function octPoly(cx,cy,R){return 'polygon('+Array.from({length:8},(_,k)=>{const a=rad(22.5+45*k);return `${(cx+R*Math.cos(a)).toFixed(1)}px ${(cy+R*Math.sin(a)).toFixed(1)}px`}).join(',')+')';}
+const bgEl=document.getElementById('bg'), wipeEl=document.getElementById('wipe');
+function background(t){
+  let base=BG[0][1], wipe=null;
+  for (const [t0,c,d] of BG){ if (t>=t0+d) base=c; else if (t>=t0){wipe=[c,(t-t0)/d];} }
+  bgEl.style.background=base;
+  if (wipe){wipeEl.style.display='block'; wipeEl.style.background=wipe[0]; wipeEl.style.clipPath=octPoly(540,780,eInOut(wipe[1])*2300);} else wipeEl.style.display='none';
+  document.getElementById('rays').style.transform=`rotate(${(t*9).toFixed(2)}deg)`;
+}
+
+/* ---------- confettis déterministes ---------- */
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const BURSTS=[]; function addBurst(t0,x,y,cols,n=26){const parts=[];for(let i=0;i<n;i++){const a=rnd()*Math.PI*2,v=500+rnd()*900;parts.push({vx:Math.cos(a)*v,vy:Math.sin(a)*v-300,s:14+rnd()*22,r:rnd()*6,vr:(rnd()-.5)*14,c:cols[i%cols.length]});}BURSTS.push({t0,x,y,parts});}
+const cols=p=>[p.case,p.bezel,p.dial,...(Array.isArray(p.screw)?p.screw:[p.screw]),'#14121F','#fff'];
+addBurst(0.95,540,700,['#FFD23F','#3FD3C3','#14121F','#fff','#F47FA6']);
+addBurst(6.75,540,700,cols(P[1]),34);
+for(let i=1;i<8;i++) addBurst(9+i*0.6,540,720,cols(P[i]),16);
+addBurst(17.9,540,1500,['#25D366','#14121F','#fff','#FF4FA3','#3FD3C3'],34);
+const ctx=document.getElementById('fx').getContext('2d');
+function confetti(t){
+  ctx.clearRect(0,0,1080,1920);
+  for(const b of BURSTS){const dt=t-b.t0; if(dt<0||dt>1.6) continue;
+    for(const p of b.parts){const k=1-Math.exp(-3*dt), x=b.x+p.vx*k/3*1.4, y=b.y+p.vy*k/3*1.4+700*dt*dt, s=p.s*(1-dt/1.6);
+      ctx.save(); ctx.translate(x,y); ctx.rotate(p.r+p.vr*dt); ctx.fillStyle=p.c; ctx.strokeStyle='#14121F'; ctx.lineWidth=3;
+      ctx.beginPath(); for(let k2=0;k2<8;k2++){const a=rad(22.5+45*k2); ctx.lineTo(s*Math.cos(a),s*Math.sin(a));} ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();}
+  }
+}
+
+/* ---------- aiguilles ---------- */
+function hands(t){
+  const tick=Math.floor(t*2), fr=t*2-tick, sec=(tick-1+eBack(cl(fr/.35)))*6+60;
+  const min=50+t*1.2, hr=(10+min/60)*30;
+  for(const w of all){w.h.setAttribute('transform',`rotate(${hr.toFixed(2)})`); w.m.setAttribute('transform',`rotate(${(min*6).toFixed(2)})`);
+    w.s.setAttribute('transform',`rotate(${sec.toFixed(2)})`); w.sub&&w.sub.setAttribute('transform',`rotate(${(sec*4).toFixed(2)})`);}
+}
+
+/* ---------- montre principale ---------- */
+const mainEl=document.getElementById('main'), swingEl=document.getElementById('swing'), spinEl=document.getElementById('spin');
+function mainWatch(t){
+  let ty=150, sc=1, swing=0, spin=0, strap=0, pocket=1, crown=0, pal=P[0], vis=true;
+  // S1 chute + balancier
+  ty = -1500 + 1650*eOut(seg(t,0.15,0.95)) ;
+  if (t>0.95){ const d=t-0.95; swing = 15*Math.exp(-1.6*d)*Math.sin(6*d) + 3*Math.sin(t*2.2); }
+  sc = 1 + .06*Math.exp(-10*Math.max(0,t-0.95))*(t>0.95?1:0);
+  // S2 : petits changements de couleur sur le temps
+  if (t>=3) { const k=t<3.7?0:t<4.4?2:t<5.1?5:0; pal=P[k]; const d=(t-3)%0.7; sc*= 1+.05*Math.exp(-12*d); }
+  // S3 transformation
+  if (t>=5.5){
+    const ps=seg(t,5.6,6.7); spin=360*eInOut(ps); swing*= 1-seg(t,5.5,6.0);
+    sc = 1 - .25*Math.sin(Math.PI*ps) - .15*eInOut(seg(t,5.6,6.7)); ty = 150 - 90*eInOut(seg(t,5.6,6.7));
+    pocket = 1-seg(t,5.75,6.15); strap = eElastic(seg(t,6.05,7.0)); crown = 90*eBack(seg(t,6.05,6.8));
+    pal = ps<.5?P[0]:P[1];
+  }
+  // S4 carrousel
+  if (t>=9){ const i=Math.min(7,Math.floor((t-9)/0.6)), d=t-9-i*0.6; pal=P[i];
+    sc = .85*(1 + .12*Math.exp(-9*d)*Math.cos(d*22)); spin = 360 + 7*Math.exp(-6*d)*Math.sin(d*20); ty=40; }
+  // S5 sortie
+  if (t>=13.8){ sc *= 1-eInBack(seg(t,13.8,14.15)); if (t>14.15) vis=false; }
+  // S6 retour en petit
+  if (t>=16.3){ vis=true; const pin=eBack(seg(t,16.35,16.9)); const i=Math.floor((t-16.3)/0.75)%8; pal=P[(i+3)%8];
+    sc=.58*pin; ty=-150; spin=360+6*Math.sin((t-16.3)*3); strap=1; pocket=0; crown=90; swing=0; }
+  mainEl.style.visibility=vis?'visible':'hidden';
+  mainEl.style.transform=`translateY(${ty.toFixed(1)}px)`;
+  swingEl.style.transform=`rotate(${swing.toFixed(2)}deg)`;
+  spinEl.style.transform=`rotate(${spin.toFixed(2)}deg) scale(${Math.max(0,sc).toFixed(4)})`;
+  applyPalette(MW.svg,pal); setForm(MW,strap,pocket,crown);
+}
+
+/* ---------- grille ---------- */
+function gridScene(t){
+  const on = t>=14.0 && t<16.6; grid.style.visibility=on?'visible':'hidden'; if(!on) return;
+  GW.forEach((w,i)=>{const pi=eBack(seg(t,14.05+i*.08,14.55+i*.08)), po=eInBack(seg(t,16.05+i*.03,16.35+i*.03));
+    const wob=Math.sin((t-14)*3+i)*4;
+    w.cell.style.transform=`scale(${Math.max(0,pi*(1-po)).toFixed(3)}) rotate(${((1-pi)*-30+wob).toFixed(2)}deg)`;});
+}
+
+/* ---------- carrousel : nom ---------- */
+const nameEl=document.getElementById('nameTag'), counterEl=document.getElementById('counter');
+function names(t){
+  const on=t>=9 && t<13.95; nameEl.style.visibility=counterEl.style.visibility=on?'visible':'hidden'; if(!on) return;
+  const i=Math.min(7,Math.floor((t-9)/0.6)), d=t-9-i*0.6;
+  if (nameEl.dataset.i!=i){nameEl.dataset.i=i; nameEl.innerHTML=P[i].name.split('').map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join(''); counterEl.textContent=`0${i+1} / 08`; nameEl.style.fontSize='120px'; fit(nameEl);}
+  const out=eInBack(seg(t,13.6,13.9));
+  nameEl.querySelectorAll('.ch').forEach((c,k)=>{const p=eBack(seg(d,k*.018,k*.018+.3)); c.style.transform=`translateY(${((1-p)*90-out*200).toFixed(1)}px) scale(${(.4+.6*p).toFixed(3)})`; c.style.opacity=(cl(p*2)*(1-out)).toFixed(3);});
+  counterEl.style.opacity=(1-out).toFixed(3);
+}
+
+/* ---------- rendu ---------- */
+window.DURATION = 20;
+window.render = function(t){
+  background(t); mainWatch(t); hands(t); gridScene(t); names(t); confetti(t);
+  letters('t1',t,1.0,2.85); block('t1b',t,1.75,2.85);
+  letters('t2a',t,3.05,5.2,.03); letters('t2',t,3.3,5.25);
+  letters('t3a',t,6.9,8.6,.03); letters('t3',t,7.1,8.65); block('t3b',t,7.7,8.65);
+  block('t4a',t,9.1,13.6);
+  letters('t5',t,13.95,16.0); letters('t5b',t,14.2,16.05,.035);
+  letters('t6a',t,16.7,99,.035); letters('t6',t,16.95,99,.035);
+  const wa=document.getElementById('wa'); const pw=eBack(seg(t,17.6,18.1));
+  wa.style.visibility=t>=17.6?'visible':'hidden';
+  wa.style.transform=`translateX(-50%) scale(${(pw*(1+.04*Math.sin(Math.max(0,t-18.1)*7))).toFixed(4)}) rotate(${((1-pw)*-12).toFixed(2)}deg)`;
+  block('t6b',t,18.3,99); block('t6c',t,18.6,99);
+};
+window.render(0);
+// aperçu en navigateur : ?play
+if (location.search.includes('play')){ const t0=performance.now(); const loop=()=>{render(((performance.now()-t0)/1000)%DURATION); requestAnimationFrame(loop);}; loop(); }
+</script>
+</body>
+</html>
