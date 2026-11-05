@@ -14,6 +14,14 @@
   #dots{background-image:radial-gradient(rgba(20,18,31,.16) 3px, transparent 3.5px); background-size:24px 24px;
     -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 75%); mask-image:linear-gradient(180deg,transparent 0%,#000 75%);}
   #fx{position:absolute; inset:0;}
+  #photos{position:absolute; inset:0; background:#14121F; overflow:hidden; display:none;}
+  #prays{position:absolute; left:50%; top:45%; width:4200px; height:4200px; margin:-2100px 0 0 -2100px; background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.07) 0deg 6deg, transparent 6deg 15deg);}
+  .pcard{position:absolute; left:50%; top:470px; width:800px; margin-left:-400px; background:#fff; border:8px solid #14121F; padding:22px 22px 0; box-shadow:18px 18px 0 #FFD23F; transform-origin:50% 60%;}
+  .pimg{width:740px; height:925px; overflow:hidden; border:4px solid #14121F;}
+  .pimg img{width:100%; height:100%; object-fit:cover; display:block; transform-origin:50% 45%;}
+  .pcap{font-size:62px; text-align:center; padding:20px 0 24px; color:#14121F;}
+  #pwipe{position:absolute; inset:0; background:#FFD23F; display:none;}
+  #photos .big{-webkit-text-stroke:6px #14121F;}
   #main{position:absolute; left:90px; top:0; width:900px; height:1215px;}
   #swing{width:100%; height:100%; transform-origin:50% 0;}
   #spin{width:100%; height:100%; transform-origin:50% 50%;}
@@ -89,6 +97,15 @@
   <div id="wa"><svg viewBox="0 0 24 24"><path fill="#14121F" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.4 3.6C18.2 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>+1 418 812-9289</div>
   <div class="txt foot" id="t6b" style="top:1680px">MBC CARGO · Livraison Afrique de l'Ouest</div>
   <div class="txt foot" id="t6c" style="top:1760px; font-size:38px; opacity:.8">Prix &amp; disponibilité sur WhatsApp</div>
+
+  <div id="photos">
+    <div id="prays"></div>
+    <div class="txt big" id="pt" style="top:90px; font-size:190px">EN VRAI</div>
+    <div class="txt" id="psub" style="top:330px"><span class="pill" style="background:#FFD23F; color:#14121F">PHOTOS RÉELLES</span></div>
+    <div class="pcard"><div class="pimg"><img src="reel/reel-1.jpg" alt=""></div><div class="pcap">AU POIGNET</div></div><div class="pcard"><div class="pimg"><img src="reel/reel-2.jpg" alt=""></div><div class="pcap">VERT POP</div></div><div class="pcard"><div class="pimg"><img src="reel/reel-3.jpg" alt=""></div><div class="pcap">LÉGÈRE EN MAIN</div></div><div class="pcard"><div class="pimg"><img src="reel/reel-4.jpg" alt=""></div><div class="pcap">NOIR &amp; BLANC</div></div><div class="pcard"><div class="pimg"><img src="reel/reel-5.jpg" alt=""></div><div class="pcap">LIVRÉE EN BOÎTE</div></div>
+    <div class="txt" id="pbot" style="top:1690px"><span class="pill" style="font-size:40px; background:#FF4FA3; color:#fff">DISPONIBLE MAINTENANT</span></div>
+    <div id="pwipe"></div>
+  </div>
 
   <canvas id="fx" width="1080" height="1920"></canvas>
 </div>
@@ -269,7 +286,7 @@ function mainWatch(t){
   // S5 sortie
   if (t>=13.8){ sc *= 1-eInBack(seg(t,13.8,14.15)); if (t>14.15) vis=false; }
   // S6 retour en petit
-  if (t>=16.3){ vis=true; const pin=eBack(seg(t,16.35,16.9)); const i=Math.floor((t-16.3)/0.75)%8; pal=P[(i+3)%8];
+  if (t>=16.3){ vis=true; const pin=eBack(seg(t,16.9,17.45)); const i=Math.floor((t-16.3)/0.75)%8; pal=P[(i+3)%8];
     sc=.58*pin; ty=-150; spin=360+6*Math.sin((t-16.3)*3); strap=1; pocket=0; crown=90; swing=0; }
   mainEl.style.visibility=vis?'visible':'hidden';
   mainEl.style.transform=`translateY(${ty.toFixed(1)}px)`;
@@ -298,19 +315,47 @@ function names(t){
 }
 
 /* ---------- rendu ---------- */
-window.DURATION = 20;
-window.render = function(t){
+function base(t){
   background(t); mainWatch(t); hands(t); gridScene(t); names(t); confetti(t);
   letters('t1',t,1.0,2.85); block('t1b',t,1.75,2.85);
   letters('t2a',t,3.05,5.2,.03); letters('t2',t,3.3,5.25);
   letters('t3a',t,6.9,8.6,.03); letters('t3',t,7.1,8.65); block('t3b',t,7.7,8.65);
   block('t4a',t,9.1,13.6);
   letters('t5',t,13.95,16.0); letters('t5b',t,14.2,16.05,.035);
-  letters('t6a',t,16.7,99,.035); letters('t6',t,16.95,99,.035);
+  letters('t6a',t,17.0,99,.035); letters('t6',t,17.25,99,.035);
   const wa=document.getElementById('wa'); const pw=eBack(seg(t,17.6,18.1));
   wa.style.visibility=t>=17.6?'visible':'hidden';
   wa.style.transform=`translateX(-50%) scale(${(pw*(1+.04*Math.sin(Math.max(0,t-18.1)*7))).toFixed(4)}) rotate(${((1-pw)*-12).toFixed(2)}deg)`;
   block('t6b',t,18.3,99); block('t6c',t,18.6,99);
+}
+
+/* ---------- scène photos réelles ---------- */
+const photosEl=document.getElementById('photos'), pwipe=document.getElementById('pwipe');
+const pcards=[...document.querySelectorAll('.pcard')], ROT=[-4,3,-2,4,-1];
+document.querySelectorAll('#pt').forEach(el=>{el.innerHTML=el.textContent.split('').map(c=>`<span class="ch">${c===' '?'&nbsp;':c}</span>`).join('');});
+function photos(u){
+  photosEl.style.clipPath = u<0.5 ? octPoly(540,900,eInOut(u/0.5)*2300) : 'none';
+  document.getElementById('prays').style.transform=`rotate(${(u*7).toFixed(2)}deg)`;
+  letters('pt',u,0.25,99,.05); block('psub',u,0.6,99); block('pbot',u,1.2,99);
+  pcards.forEach((c,i)=>{
+    const a=0.7+i*1.1, sg=i%2?-1:1, pin=eBack(seg(u,a,a+0.5));
+    if (u<a){c.style.visibility='hidden';return;} c.style.visibility='visible';
+    const land=u-a-0.5, thud= land>0 ? 1+.05*Math.exp(-10*land)*Math.cos(land*25) : 1;
+    const under = pcards.slice(i+1).filter((_,k)=>u>0.7+(i+1+k)*1.1+0.3).length;
+    c.style.transform=`translateX(${((1-pin)*1300*sg).toFixed(1)}px) translateY(${(under*-14).toFixed(1)}px) rotate(${(ROT[i]+(1-pin)*sg*28).toFixed(2)}deg) scale(${(thud*(1-under*.03)).toFixed(4)})`;
+    c.style.filter = under ? `brightness(${(1-Math.min(.35,under*.12)).toFixed(3)})` : 'none';
+    c.querySelector('img').style.transform=`scale(${(1.16-.14*eOut(seg(u,a,a+2.4))).toFixed(4)})`;
+  });
+  const pw=seg(u,6.45,7.0); pwipe.style.display=pw>0?'block':'none'; if(pw>0) pwipe.style.clipPath=octPoly(540,900,eInOut(pw)*2300);
+}
+
+/* ---------- rendu ---------- */
+const S_PH=16.3, PH=7.0, OFF=0.55;
+window.DURATION = 20 + PH - OFF;
+window.render = function(t){
+  if (t<S_PH){ photosEl.style.display='none'; base(t); }
+  else if (t<S_PH+PH){ base(S_PH-0.001); photosEl.style.display='block'; photos(t-S_PH); }
+  else { photosEl.style.display='none'; base(t-PH+OFF); }
 };
 window.render(0);
 // aperçu en navigateur : ?play
