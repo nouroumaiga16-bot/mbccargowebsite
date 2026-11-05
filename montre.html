@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OCTO POP — La montre 2-en-1 | MBC Cargo</title>
+<meta name="description" content="OCTO POP : la montre pop art octogonale 2-en-1 — au cou ou au poignet. 8 coloris. Commandez sur WhatsApp avec MBC Cargo.">
+<meta name="theme-color" content="#FF4FA3">
+<meta property="og:title" content="OCTO POP — La montre 2-en-1">
+<meta property="og:description" content="Au cou ou au poignet. 8 coloris pop. Commande sur WhatsApp.">
+<meta property="og:image" content="assets/montre/photo-poignet.jpg">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14121F;
+    --paper:#FFF8EC;
+    --pink:#FF4FA3;
+    --yellow:#FFD23F;
+    --cyan:#3FD3C3;
+    --blue:#3D6FD6;
+    --tint:#FFD23F;
+    --display:'Archivo Black', 'Arial Black', system-ui, sans-serif;
+    --body:'Space Grotesk', system-ui, sans-serif;
+    --ease-pop:cubic-bezier(.34,1.56,.64,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth; overflow-x:clip;}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); overflow-x:hidden; -webkit-font-smoothing:antialiased;}
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  h1,h2,h3{font-family:var(--display); font-weight:400; margin:0; line-height:.95; letter-spacing:-.01em;}
+  p{margin:0;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 24px; position:relative;}
+  @media (max-width:640px){ .wrap{padding:0 16px;} }
+
+  /* ---------- hidden defs ---------- */
+  .defs{position:absolute; width:0; height:0; overflow:hidden;}
+
+  /* ---------- loader ---------- */
+  .loader{position:fixed; inset:0; z-index:100; background:var(--ink); display:grid; place-items:center; transition:clip-path .9s var(--ease-out);
+    clip-path:circle(150% at 50% 50%);}
+  .loader.done{clip-path:circle(0% at 50% 50%); pointer-events:none;}
+  .loader svg{width:120px; height:120px;}
+  .loader polygon{fill:none; stroke:var(--yellow); stroke-width:10; stroke-linejoin:round; stroke-dasharray:1000; stroke-dashoffset:1000; animation:draw 1.1s var(--ease-out) forwards;}
+  .loader circle{fill:var(--pink); transform-origin:center; transform:scale(0); animation:popin .5s .6s var(--ease-pop) forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes popin{to{transform:scale(1);}}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed; top:0; left:0; right:0; z-index:50; padding-top:env(safe-area-inset-top,0px); transition:background .3s, box-shadow .3s;}
+  .nav.solid{background:rgba(255,248,236,.86); backdrop-filter:blur(12px); box-shadow:0 2px 0 var(--ink);}
+  .nav-in{display:flex; align-items:center; justify-content:space-between; height:68px;}
+  .logo{font-family:var(--display); font-size:1.15rem; text-decoration:none; display:flex; align-items:center; gap:8px; white-space:nowrap;}
+  @media (max-width:520px){ .logo small{display:none;} }
+  .logo i{display:inline-block; width:22px; height:22px; background:var(--pink); clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%); animation:spin 8s linear infinite;}
+  .logo small{font-family:var(--body); font-weight:600; font-size:.72rem; opacity:.6; margin-left:4px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .btn{display:inline-flex; align-items:center; gap:10px; font-family:var(--display); font-size:1rem; text-decoration:none; border:3px solid var(--ink); border-radius:999px; padding:14px 26px; background:var(--yellow); color:var(--ink); box-shadow:5px 5px 0 var(--ink); cursor:pointer; transition:transform .2s var(--ease-pop), box-shadow .2s; white-space:nowrap;}
+  .btn:hover{transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink);}
+  .btn:active{transform:translate(4px,4px); box-shadow:1px 1px 0 var(--ink);}
+  .btn.sm{padding:9px 18px; font-size:.85rem; box-shadow:3px 3px 0 var(--ink);}
+  .btn.pink{background:var(--pink); color:#fff;}
+  .btn.white{background:#fff;}
+  .btn.wa{background:#25D366; color:var(--ink);}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; min-height:100svh; overflow:hidden; background:var(--pink); color:var(--ink); isolation:isolate;}
+  .rays{position:absolute; left:50%; top:50%; width:260vmax; height:260vmax; translate:-50% -50%; z-index:-2;
+    background:repeating-conic-gradient(from 0deg, rgba(255,255,255,.22) 0deg 6deg, transparent 6deg 15deg);
+    animation:spin 60s linear infinite;}
+  .dots{position:absolute; inset:0; z-index:-1; background-image:radial-gradient(rgba(20,18,31,.18) 2px, transparent 2.5px); background-size:16px 16px;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 70%); mask-image:linear-gradient(180deg,transparent 0%,#000 70%);}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; align-items:center; min-height:100svh; gap:24px; padding-top:68px;}
+  .eyebrow{display:inline-block; font-weight:700; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; background:var(--ink); color:var(--yellow); padding:7px 12px; border-radius:4px; transform:rotate(-2deg);}
+  .hero h1{font-size:clamp(3.4rem, 10vw, 8.4rem); margin:22px 0 18px; color:#fff; -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; text-shadow:6px 6px 0 var(--ink);}
+  .hero h1 .w{display:inline-block; white-space:nowrap;}
+  .hero h1 .ch{display:inline-block; transform:translateY(110%) rotate(12deg); opacity:0;}
+  .ready .hero h1 .ch{animation:chIn .8s var(--ease-pop) forwards; animation-delay:calc(.35s + var(--i) * 55ms);}
+  @keyframes chIn{to{transform:none; opacity:1;}}
+  .hero .lede{font-size:clamp(1.05rem,1.7vw,1.3rem); max-width:30ch; font-weight:500; line-height:1.4;}
+  .hero .lede b{background:var(--yellow); padding:0 4px; box-decoration-break:clone; -webkit-box-decoration-break:clone;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-top:30px;}
+  .fade-up{opacity:0; transform:translateY(24px);}
+  .ready .fade-up{animation:fadeUp .9s var(--ease-out) forwards; animation-delay:var(--d,0s);}
+  @keyframes fadeUp{to{opacity:1; transform:none;}}
+
+  .hero-watch{position:relative; height:100svh; align-self:start; display:flex; justify-content:center;}
+  .swing{position:absolute; top:-6vh; height:min(92svh, 860px); aspect-ratio:400/540; transform-origin:50% 0; animation:swing 4.2s ease-in-out infinite;}
+  .tilt{width:100%; height:100%; transition:transform .25s ease-out; transform-style:preserve-3d;}
+  .tilt .watch{width:100%; height:100%; filter:drop-shadow(14px 18px 0 rgba(20,18,31,.9)); cursor:pointer;}
+  @keyframes swing{0%,100%{transform:rotate(3.5deg);} 50%{transform:rotate(-3.5deg);}}
+  .sticker{position:absolute; z-index:3; font-family:var(--display); background:var(--yellow); border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); padding:12px 14px; text-align:center; line-height:1; transform:rotate(-8deg) scale(0);}
+  .ready .sticker{animation:stick .7s var(--ease-pop) forwards; animation-delay:var(--d,1.2s);}
+  @keyframes stick{to{transform:rotate(var(--r,-8deg)) scale(1);}}
+  .sticker b{display:block; font-size:2rem;}
+  .sticker span{font-family:var(--body); font-weight:700; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase;}
+  .st1{right:4%; top:30%; --r:8deg;}
+  .st2{left:2%; bottom:16%; background:var(--cyan); --r:-10deg; --d:1.4s;}
+  .scroll-hint{position:absolute; bottom:22px; left:50%; translate:-50% 0; font-weight:700; font-size:.78rem; letter-spacing:.16em; text-transform:uppercase; display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .scroll-hint i{width:3px; height:34px; background:var(--ink); border-radius:3px; animation:hint 1.6s ease-in-out infinite; transform-origin:top;}
+  @keyframes hint{0%{transform:scaleY(0);} 50%{transform:scaleY(1);} 100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; text-align:center; padding-top:calc(68px + 52svh); padding-bottom:90px;}
+    .hero .lede{margin:0 auto;}
+    .hero-ctas{justify-content:center;}
+    .hero-watch{position:absolute; inset:0 0 auto 0; height:58svh;}
+    .swing{height:62svh; top:-8svh;}
+    .st1{top:auto; bottom:6%; right:6%;}
+    .st2{bottom:6%; left:6%;}
+    .sticker b{font-size:1.4rem;}
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--ink); color:var(--yellow); border-block:3px solid var(--ink); overflow:hidden; transform:rotate(-2deg); margin:-24px -10px 0; position:relative; z-index:4;}
+  .marquee.alt{background:var(--yellow); color:var(--ink); transform:rotate(1.5deg); margin:0 -10px;}
+  .mq-track{display:flex; width:max-content; animation:mq 22s linear infinite;}
+  .marquee.alt .mq-track{animation-direction:reverse; animation-duration:28s;}
+  .mq-track span{font-family:var(--display); font-size:clamp(1.3rem,3vw,2.2rem); padding:14px 0; white-space:nowrap; display:flex; align-items:center;}
+  .mq-track span::after{content:""; width:.7em; height:.7em; margin:0 .8em; background:currentColor; clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);}
+  @keyframes mq{to{transform:translateX(-50%);}}
+
+  /* ---------- story (scroll-driven) ---------- */
+  .story{position:relative; height:420vh; background:var(--story-bg,#8FD3F4); transition:background .8s;}
+  .story-pin{position:sticky; top:0; height:100svh; overflow:hidden; display:grid; grid-template-columns:1fr 1fr; align-items:center;}
+  .story-num{position:absolute; right:-2vw; bottom:-6vh; font-family:var(--display); font-size:46vh; line-height:1; color:transparent; -webkit-text-stroke:3px rgba(20,18,31,.18); pointer-events:none; transition:transform .6s var(--ease-pop);}
+  .story-stage{position:relative; height:100%; display:grid; place-items:center;}
+  .story-stage .watch{height:min(86svh,760px); width:auto; aspect-ratio:400/540; filter:drop-shadow(12px 16px 0 rgba(20,18,31,.85)); will-change:transform;}
+  .story-texts{position:relative; height:60svh; padding:0 6vw 0 2vw;}
+  .step{position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:16px; opacity:0; transform:translateY(40px); transition:opacity .5s, transform .7s var(--ease-out); pointer-events:none;}
+  .step.on{opacity:1; transform:none; pointer-events:auto;}
+  .step .k{font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:.85rem;}
+  .step h2{font-size:clamp(2.4rem,5.4vw,4.6rem);}
+  .step p{font-size:1.15rem; max-width:34ch; line-height:1.45; font-weight:500;}
+  .progress{position:absolute; left:2vw; top:50%; translate:0 -50%; display:flex; flex-direction:column; gap:10px; z-index:2;}
+  .progress i{width:12px; height:12px; border:3px solid var(--ink); border-radius:50%; transition:background .3s, transform .3s var(--ease-pop);}
+  .progress i.on{background:var(--ink); transform:scale(1.3);}
+  @media (max-width:900px){
+    .story-pin{grid-template-columns:1fr; grid-template-rows:58% 42%;}
+    .story-stage .watch{height:52svh;}
+    .story-texts{height:auto; padding:0 20px 20px; text-align:center;}
+    .step{justify-content:flex-start; align-items:center;}
+    .step p{font-size:1rem;}
+    .progress{left:12px;}
+  }
+
+  /* ---------- configurator ---------- */
+  .config{position:relative; padding:110px 0 120px; background:var(--tint); transition:background .8s var(--ease-out); overflow:hidden; isolation:isolate;}
+  .config::before{content:""; position:absolute; inset:0; z-index:-1; background-image:radial-gradient(rgba(255,255,255,.35) 2.5px, transparent 3px); background-size:18px 18px;}
+  .sec-head{text-align:center; margin-bottom:46px;}
+  .sec-head h2{font-size:clamp(2.6rem,7vw,5.4rem);}
+  .sec-head p{margin-top:12px; font-size:1.1rem; font-weight:500;}
+  .cfg-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;}
+  .cfg-grid > *{min-width:0;}
+  .cfg-stage{position:relative; display:grid; place-items:center; min-height:600px;}
+  .cfg-stage .halo{position:absolute; width:78%; aspect-ratio:1; border-radius:50%; background:#fff; opacity:.5; border:3px solid var(--ink); animation:breathe 5s ease-in-out infinite;}
+  @keyframes breathe{50%{transform:scale(1.06);}}
+  .cfg-stage .tilt{width:auto; height:600px; aspect-ratio:400/540; position:relative;}
+  .cfg-stage .watch{filter:drop-shadow(12px 16px 0 rgba(20,18,31,.85));}
+  .cfg-stage .watch.bump{animation:bump .6s var(--ease-pop);}
+  @keyframes bump{30%{transform:scale(.9) rotate(-6deg);} 100%{transform:none;}}
+  .cfg-panel{background:#fff; border:3px solid var(--ink); border-radius:24px; box-shadow:8px 8px 0 var(--ink); padding:28px;}
+  .cfg-name{font-family:var(--display); font-size:clamp(1.8rem,3.4vw,2.6rem); line-height:1; min-height:1.1em;}
+  .cfg-name .ch{display:inline-block; animation:chIn .55s var(--ease-pop) both; animation-delay:calc(var(--i) * 25ms); transform:translateY(60%) rotate(8deg); opacity:0;}
+  .cfg-tag{margin-top:8px; font-weight:500; opacity:.75;}
+  .label{font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.75rem; margin:24px 0 12px;}
+  .swatches{display:grid; grid-template-columns:repeat(4,1fr); gap:12px;}
+  .sw{appearance:none; border:3px solid var(--ink); background:var(--c1); border-radius:16px; aspect-ratio:1; cursor:pointer; position:relative; display:grid; place-items:center; transition:transform .25s var(--ease-pop), box-shadow .25s; box-shadow:3px 3px 0 var(--ink); padding:0;}
+  .sw::before{content:""; width:62%; aspect-ratio:1; background:var(--c2); clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);}
+  .sw::after{content:""; position:absolute; width:34%; aspect-ratio:1; border-radius:50%; background:var(--c3);}
+  .sw:hover{transform:translateY(-4px) rotate(-4deg);}
+  .sw[aria-pressed="true"]{transform:scale(1.08); box-shadow:5px 5px 0 var(--ink); outline:3px solid var(--ink); outline-offset:3px;}
+  .seg{display:grid; grid-template-columns:1fr 1fr; border:3px solid var(--ink); border-radius:999px; overflow:hidden; position:relative; background:var(--paper);}
+  .seg button{appearance:none; border:0; background:none; font-family:var(--display); font-size:.95rem; padding:13px 10px; cursor:pointer; position:relative; z-index:1; color:var(--ink);}
+  .seg .knob{position:absolute; top:0; bottom:0; left:0; width:50%; background:var(--ink); border-radius:999px; transition:transform .5s var(--ease-pop);}
+  .seg[data-v="wrist"] .knob{transform:translateX(100%);}
+  .seg button[aria-pressed="true"]{color:#fff;}
+  .cfg-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px; align-items:center;}
+  .qty{display:inline-flex; align-items:center; border:3px solid var(--ink); border-radius:999px; overflow:hidden; background:var(--paper);}
+  .qty button{appearance:none; border:0; background:none; width:44px; height:48px; font-family:var(--display); font-size:1.2rem; cursor:pointer;}
+  .qty output{min-width:28px; text-align:center; font-family:var(--display); font-size:1.1rem;}
+  .price{margin-top:18px; font-weight:600; font-size:.95rem; display:flex; gap:8px; align-items:baseline;}
+  .price b{font-family:var(--display); font-size:1.4rem; font-weight:400;}
+  @media (max-width:900px){
+    .cfg-grid{grid-template-columns:1fr;}
+    .cfg-stage{min-height:auto; padding:10px 0;}
+    .cfg-stage .tilt{height:min(70svh,480px);}
+  }
+
+  /* ---------- burst particles ---------- */
+  .burst{position:fixed; z-index:60; pointer-events:none; width:16px; height:16px; clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);}
+
+  /* ---------- collection ---------- */
+  .collection{padding:110px 0; background:var(--paper);}
+  .grid8{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
+  .card{font:inherit; color:var(--ink); border:3px solid var(--ink); border-radius:22px; background:var(--bg); box-shadow:6px 6px 0 var(--ink); padding:18px 14px 16px; cursor:pointer; text-align:center; position:relative; overflow:hidden; transition:transform .35s var(--ease-pop), box-shadow .3s; transform-style:preserve-3d;}
+  .card::before{content:""; position:absolute; inset:-50%; background:repeating-conic-gradient(rgba(255,255,255,.25) 0 8deg, transparent 8deg 20deg); opacity:0; transition:opacity .4s; animation:spin 30s linear infinite;}
+  .card:hover::before{opacity:1;}
+  .card:hover{box-shadow:10px 10px 0 var(--ink);}
+  .card .watch{width:100%; height:auto; aspect-ratio:400/400; position:relative; filter:drop-shadow(6px 8px 0 rgba(20,18,31,.85)); transition:transform .5s var(--ease-pop);}
+  .card:hover .watch{transform:rotate(-8deg) scale(1.06);}
+  .card h3{font-size:1.05rem; margin-top:10px; position:relative;}
+  .card p{font-size:.82rem; font-weight:600; opacity:.7; position:relative; margin-top:4px;}
+  .card .n{position:absolute; top:10px; left:12px; font-family:var(--display); font-size:.9rem; z-index:1;}
+  @media (max-width:900px){ .grid8{grid-template-columns:repeat(2,1fr); gap:14px;} }
+
+  /* ---------- features ---------- */
+  .features{padding:110px 0; background:var(--ink); color:var(--paper); position:relative; overflow:hidden;}
+  .features .sec-head h2{color:var(--yellow);}
+  .feat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .feat{border:3px solid var(--paper); border-radius:22px; padding:26px 22px; position:relative; overflow:hidden; background:rgba(255,255,255,.03); transition:transform .4s var(--ease-pop), background .3s;}
+  .feat:hover{transform:translateY(-6px) rotate(-1deg); background:rgba(255,255,255,.08);}
+  .feat .big{font-family:var(--display); font-size:3.6rem; line-height:1; color:var(--c);}
+  .feat h3{font-size:1.2rem; margin:14px 0 8px;}
+  .feat p{opacity:.78; line-height:1.45;}
+  @media (max-width:900px){ .feat-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .feat-grid{grid-template-columns:1fr;} }
+
+  /* ---------- photos ---------- */
+  .photos{padding:110px 0; background:var(--cyan); overflow:hidden;}
+  .ph-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:26px; align-items:center;}
+  .ph{border:3px solid var(--ink); border-radius:24px; overflow:hidden; box-shadow:10px 10px 0 var(--ink); background:#fff; will-change:transform;}
+  .ph img{width:100%; height:100%; object-fit:cover;}
+  .ph.a{transform:rotate(-2deg);}
+  .ph.b{transform:rotate(3deg); max-height:640px;}
+  .ph-cap{margin-top:20px; text-align:center; font-weight:600;}
+  @media (max-width:760px){ .ph-grid{grid-template-columns:1fr;} .ph.b{max-height:none;} }
+
+  /* ---------- final CTA ---------- */
+  .final{padding:120px 0 140px; background:var(--yellow); text-align:center; position:relative; overflow:hidden; isolation:isolate;}
+  .final .rays{opacity:.6; animation-duration:40s;}
+  .final h2{font-size:clamp(2.8rem,8vw,6.4rem); color:#fff; -webkit-text-stroke:3px var(--ink); paint-order:stroke fill; text-shadow:6px 6px 0 var(--ink);}
+  .final p{font-size:1.2rem; font-weight:600; margin:20px auto 34px; max-width:40ch;}
+  .final .btn{font-size:1.2rem; padding:18px 34px;}
+  .final .note{font-size:.9rem; font-weight:500; margin-top:22px; opacity:.75;}
+
+  footer{background:var(--ink); color:var(--paper); padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px)); font-size:.9rem;}
+  footer .wrap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center;}
+  footer a{color:var(--yellow);}
+
+  .wa-float{position:fixed; right:18px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); z-index:45; width:60px; height:60px; border-radius:50%; background:#25D366; border:3px solid var(--ink); box-shadow:4px 4px 0 var(--ink); display:grid; place-items:center; transition:transform .25s var(--ease-pop); animation:wob 3s ease-in-out infinite;}
+  .wa-float:hover{transform:scale(1.1) rotate(-8deg);}
+  @keyframes wob{0%,90%,100%{rotate:0deg;} 93%{rotate:-12deg;} 96%{rotate:10deg;}}
+
+  /* reveal on scroll */
+  .rv{opacity:0; transform:translateY(50px) scale(.96); transition:opacity .8s var(--ease-out), transform .9s var(--ease-pop); transition-delay:var(--d,0s);}
+  .rv.in{opacity:1; transform:none;}
+
+  /* ---------- watch SVG internals ---------- */
+  .watch{overflow:visible; display:block;}
+  .watch .f-case{fill:var(--case);} .watch .s-case{stroke:var(--case);}
+  .watch .f-cased{fill:var(--cased);} .watch .s-cased{stroke:var(--cased);}
+  .watch .f-bezel{fill:var(--bezel); stroke:var(--bezel);}
+  .watch .f-dial{fill:var(--dial);}
+  .watch .f-hand{fill:var(--hand);}
+  .watch .s-sec{stroke:var(--sec);} .watch .f-sec{fill:var(--sec);}
+  .watch .f-sub{fill:var(--sub);}
+  .watch .f-strap{fill:var(--strap);}
+  .watch .f-keeper{fill:var(--keeper);}
+  .watch .f-crown{fill:var(--crown);}
+  .watch [class*="f-"], .watch [class*="s-"]{transition:fill .8s var(--ease-out), stroke .8s var(--ease-out);}
+  .watch .strap{transform-box:view-box; transform-origin:0 0; transform:scaleY(0); transition:transform .9s var(--ease-pop);}
+  .watch .pocket{transition:opacity .5s, transform .8s var(--ease-pop);}
+  .watch .crown{transform-box:view-box; transform-origin:0 0; transition:transform .9s var(--ease-pop);}
+  .watch.wrist .strap{transform:scaleY(1);}
+  .watch.wrist .pocket{opacity:0; transform:translateY(-60px);}
+  .watch.wrist .crown{transform:rotate(90deg);}
+  .watch .sub{opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .6s var(--ease-pop), opacity .3s;}
+  .watch.has-sub .sub{opacity:1; transform:scale(1);}
+  .watch.has-sub .i6{opacity:0;}
+  .watch .i6{transition:opacity .3s;}
+  .watch.no-lanyard .lanyard{display:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.2s !important;}
+    .swing{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- shared SVG defs -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="waffle" width="9" height="9" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="7" height="7" rx="1" fill="#fff" opacity=".14"/>
+      <rect x="0" y="0" width="9" height="1" fill="#000" opacity=".08"/>
+      <rect x="0" y="0" width="1" height="9" fill="#000" opacity=".08"/>
+    </pattern>
+    <radialGradient id="dialShade" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+    </radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".22"/>
+    </linearGradient>
+    <clipPath id="dialClip"><circle r="100"/></clipPath>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <svg viewBox="-60 -60 120 120"><polygon points="-21,-50 21,-50 50,-21 50,21 21,50 -21,50 -50,21 -50,-21"/><circle r="16"/></svg>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><i></i>OCTO POP <small>par MBC Cargo</small></a>
+    <a class="btn sm pink" href="#commander">Commander</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="rays"></div>
+    <div class="dots"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow fade-up" style="--d:.2s">Nouveau · Montre 2-en-1</span>
+        <h1 aria-label="OCTO POP" data-split>OCTO POP</h1>
+        <p class="lede fade-up" style="--d:.9s">La montre pop art qui se porte <b>au cou</b>… ou <b>au poignet</b>. 8 coloris qui claquent, un look qu'on remarque.</p>
+        <div class="hero-ctas fade-up" style="--d:1.05s">
+          <a class="btn" href="#coloris">Choisir ma couleur →</a>
+          <a class="btn white" href="#transformation">Voir le 2-en-1</a>
+        </div>
+      </div>
+      <div class="hero-watch">
+        <div class="swing">
+          <div class="tilt" id="heroTilt"><div class="watch-slot" data-palette="0" data-mode="pocket" data-burst></div></div>
+        </div>
+        <div class="sticker st1"><b>8</b><span>coloris</span></div>
+        <div class="sticker st2"><b>2en1</b><span>cou + poignet</span></div>
+      </div>
+    </div>
+    <div class="scroll-hint">Scroll<i></i></div>
+  </section>
+
+  <div class="marquee"><div class="mq-track" data-mq="AU COU|AU POIGNET|8 COLORIS POP|LIVRAISON AFRIQUE DE L'OUEST|COMMANDE WHATSAPP"></div></div>
+
+  <!-- STORY -->
+  <section class="story" id="transformation">
+    <div class="story-pin">
+      <div class="story-num" id="storyNum">01</div>
+      <div class="progress" id="storyDots"><i class="on"></i><i></i><i></i></div>
+      <div class="story-stage"><div class="watch-slot" id="storyWatch" data-palette="1" data-mode="pocket"></div></div>
+      <div class="story-texts">
+        <div class="step on"><span class="k">01 — Mode poche</span><h2>Au cou, avec style.</h2><p>Un cordon cousu, une boîte octogonale aux couleurs franches. Elle se porte comme un bijou, se lit d'un coup d'œil.</p></div>
+        <div class="step"><span class="k">02 — Clic</span><h2>Retire. Clipse.</h2><p>Le boîtier se détache du cordon et se glisse dans le bracelet en quelques secondes. Aucun outil.</p></div>
+        <div class="step"><span class="k">03 — Mode poignet</span><h2>Au poignet, en un geste.</h2><p>Bracelet souple et confortable. Une seule montre, deux façons de la porter — selon ta tenue, selon ton humeur.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATOR -->
+  <section class="config" id="coloris">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Ta couleur.<br>Ton mode.</h2><p>Touche un coloris, bascule poche ↔ poignet. La montre affiche l'heure en direct.</p></div>
+      <div class="cfg-grid">
+        <div class="cfg-stage rv">
+          <div class="halo"></div>
+          <div class="tilt" id="cfgTilt"><div class="watch-slot" id="cfgWatch" data-palette="0" data-mode="pocket" data-burst></div></div>
+        </div>
+        <div class="cfg-panel rv" style="--d:.15s" id="commander">
+          <div class="cfg-name" id="cfgName"></div>
+          <div class="cfg-tag" id="cfgTag"></div>
+          <div class="label">Coloris</div>
+          <div class="swatches" id="swatches" role="group" aria-label="Coloris"></div>
+          <div class="label">Je la porte</div>
+          <div class="seg" id="modeSeg" data-v="pocket" role="group" aria-label="Mode de port">
+            <span class="knob"></span>
+            <button type="button" data-mode="pocket" aria-pressed="true">Au cou</button>
+            <button type="button" data-mode="wrist" aria-pressed="false">Au poignet</button>
+          </div>
+          <div class="price" id="price"></div>
+          <div class="cfg-cta">
+            <div class="qty" aria-label="Quantité">
+              <button type="button" id="qMinus" aria-label="Moins">−</button>
+              <output id="qty">1</output>
+              <button type="button" id="qPlus" aria-label="Plus">+</button>
+            </div>
+            <a class="btn wa" id="waOrder" href="#" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.4 3.6C18.2 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>
+              Commander sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee alt"><div class="mq-track" data-mq="ROSE SOLEIL|BLEU LAGON|ROUGE CORAIL|BLANC PRISME|MARINE ORANGE|NOIR & BLANC|MENTHE CIEL|VERT POP"></div></div>
+
+  <!-- COLLECTION -->
+  <section class="collection">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>La collection</h2><p>8 coloris. Touche une carte pour l'essayer.</p></div>
+      <div class="grid8" id="grid8"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Pourquoi tu vas l'adorer</h2></div>
+      <div class="feat-grid">
+        <div class="feat rv" style="--c:var(--pink)"><div class="big"><span data-count="2">0</span>-en-1</div><h3>Cou ou poignet</h3><p>Cordon et bracelet : une montre, deux styles, en un clic.</p></div>
+        <div class="feat rv" style="--c:var(--yellow); --d:.08s"><div class="big" data-count="8">0</div><h3>Coloris pop</h3><p>Des combinaisons franches et joyeuses, pour tous les looks.</p></div>
+        <div class="feat rv" style="--c:var(--cyan); --d:.16s"><div class="big">⬢</div><h3>Cadran texturé</h3><p>Boîte octogonale, lunette à vis colorées, cadran quadrillé. Le détail qui fait la différence.</p></div>
+        <div class="feat rv" style="--c:#8FD3F4; --d:.24s"><div class="big">✈</div><h3>Livrée chez toi</h3><p>Expédiée avec MBC Cargo, suivi direct sur WhatsApp.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section class="photos">
+    <div class="wrap">
+      <div class="sec-head rv"><h2>En vrai</h2><p>Photos réelles des modèles disponibles.</p></div>
+      <div class="ph-grid">
+        <div class="ph a rv" data-par="-0.06"><img src="assets/montre/photo-poignet.jpg" alt="Quatre montres octogonales colorées en mode poignet, tenues dans les mains" loading="lazy" width="1000" height="984"></div>
+        <div class="ph b rv" data-par="0.08" style="--d:.12s"><img src="assets/montre/photo-poche.jpg" alt="Montres octogonales colorées en mode poche, avec leur cordon" loading="lazy" width="563" height="1000"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <div class="rays"></div>
+    <div class="wrap">
+      <h2 class="rv">Elle t'attend.</h2>
+      <p class="rv" style="--d:.1s">Envoie ton coloris préféré sur WhatsApp — on te confirme le prix, la disponibilité et la livraison.</p>
+      <a class="btn wa rv" style="--d:.2s" id="waFinal" href="#" target="_blank" rel="noopener">Commander sur WhatsApp →</a>
+      <div class="note rv" style="--d:.3s">Réponse rapide · 7j/7 · +1 (418) 812-9289</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="yr"></span> MBC Cargo — OCTO POP</div>
+    <div><a href="index.html">← Retour à MBC Cargo</a></div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#14121F" d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8M20.4 3.6C18.2 1.3 15.2 0 12 0 5.4 0 .1 5.3.1 11.9c0 2.1.6 4.2 1.6 6L0 24l6.3-1.6c1.8 1 3.8 1.5 5.7 1.5 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4"/></svg>
+</a>
+
+<script>
+(() => {
+  /* ======================= RÉGLAGES ======================= */
+  // Numéro WhatsApp (format international sans +)
+  const WHATSAPP = '14188129289';
+  // Prix affiché. Laisser vide ('') pour afficher « Prix sur WhatsApp ». Ex : '45 $ CAD' ou '25 000 FCFA'
+  const PRIX = '';
+
+  /* ======================= COLORIS ======================= */
+  const RAINBOW = ['#E63946','#2A9D8F','#F4A261','#3A86FF','#8338EC','#FFBE0B','#06D6A0','#FF006E'];
+  const P = [
+    {name:'Rose Soleil',   tag:'Boîte rose, lunette jaune, cadran turquoise', case:'#F47FA6', bezel:'#FFD23F', dial:'#3FD3C3', screw:'#1B1B2F', ind:'#FFD23F', hand:'#1B1B2F', sec:'#F47FA6', sub:'#F47FA6', strap:'#F47FA6', keeper:'#FFD23F', crown:'#FFD23F', bg:'#FFD23F'},
+    {name:'Bleu Lagon',    tag:'Boîte marine, lunette bleu ciel, cadran bleu', case:'#2D3E8C', bezel:'#8FD3F4', dial:'#3D6FD6', screw:'#5FB6EE', ind:'#E6F4FF', hand:'#E6F4FF', sec:'#8FD3F4', sub:'#8FD3F4', strap:'#22306E', keeper:'#8FD3F4', crown:'#8FD3F4', bg:'#8FD3F4'},
+    {name:'Rouge Corail',  tag:'Boîte rose poudré, lunette rouge, cadran rose', case:'#F8C6CF', bezel:'#E23B3B', dial:'#F9D0D4', screw:'#FFFFFF', ind:'#E23B3B', hand:'#B3202A', sec:'#E23B3B', sub:null, strap:'#F8C6CF', keeper:'#E23B3B', crown:'#E23B3B', bg:'#FF8FA3'},
+    {name:'Blanc Prisme',  tag:'Tout blanc, vis arc-en-ciel', case:'#F1EEE8', bezel:'#FFFFFF', dial:'#F7F5F1', screw:RAINBOW, ind:RAINBOW, hand:'#9AA3AE', sec:'#3A86FF', sub:null, strap:'#EAE6DF', keeper:'#FFFFFF', crown:'#F1EEE8', bg:'#E9E4FF'},
+    {name:'Marine Orange', tag:'Bleu nuit, vis et aiguilles orange', case:'#1E2A5A', bezel:'#24316B', dial:'#2A3A85', screw:'#FF8A3D', ind:'#FF8A3D', hand:'#FF8A3D', sec:'#FF8A3D', sub:null, strap:'#1E2A5A', keeper:'#FF8A3D', crown:'#2A3A85', bg:'#FF9F5A'},
+    {name:'Noir & Blanc',  tag:'Boîte noire, lunette blanche, cadran noir', case:'#151515', bezel:'#F5F5F5', dial:'#1D1D1F', screw:'#151515', ind:'#F5F5F5', hand:'#F5F5F5', sec:'#FF4FA3', sub:null, strap:'#151515', keeper:'#F5F5F5', crown:'#F5F5F5', bg:'#D9D9D9'},
+    {name:'Menthe Ciel',   tag:'Vert menthe, lunette bleu ciel, cadran pastel', case:'#C9F2B5', bezel:'#A9CDEA', dial:'#E6F7EA', screw:'#F4D35E', ind:'#7FA6C9', hand:'#5C86AE', sec:'#F4A261', sub:null, strap:'#C9F2B5', keeper:'#A9CDEA', crown:'#A9CDEA', bg:'#C9F2B5'},
+    {name:'Vert Pop',      tag:'Vert intense, accents citron', case:'#2FA84F', bezel:'#3BBE5D', dial:'#2E9E4B', screw:'#E9F58C', ind:'#E9F58C', hand:'#E9F58C', sec:'#FFD23F', sub:null, strap:'#2A9446', keeper:'#E9F58C', crown:'#3BBE5D', bg:'#7EE29A'},
+  ];
+
+  /* ======================= SVG MONTRE ======================= */
+  const rad = d => d * Math.PI / 180;
+  const oct = R => Array.from({length:8}, (_,k) => { const a = rad(22.5 + 45*k); return `${(R*Math.cos(a)).toFixed(1)},${(R*Math.sin(a)).toFixed(1)}`; }).join(' ');
+  const hex = (cx,cy,r) => Array.from({length:6}, (_,k) => { const a = rad(60*k); return `${(cx+r*Math.cos(a)).toFixed(1)},${(cy+r*Math.sin(a)).toFixed(1)}`; }).join(' ');
+
+  function watchMarkup(compact){
+    const vb = compact ? '-200 -210 400 420' : '-200 -270 400 540';
+    let screws = '', ind = '';
+    for (let k=0;k<8;k++){ const a = rad(22.5+45*k), x = 121*Math.cos(a), y = 121*Math.sin(a);
+      screws += `<polygon points="${hex(x,y,7.5)}" style="fill:var(--s${k})" stroke="rgba(0,0,0,.25)" stroke-width="1.5" class="f-s"/>`; }
+    for (let h=0;h<12;h++){
+      const col = `style="fill:var(--i${h})"`;
+      ind += h===0
+        ? `<rect x="-9" y="-92" width="6" height="24" rx="3" ${col}/><rect x="3" y="-92" width="6" height="24" rx="3" ${col}/>`
+        : `<rect class="${h===6?'i6':''}" x="-3" y="-92" width="6" height="20" rx="3" transform="rotate(${h*30})" ${col}/>`;
+    }
+    let ribs = '';
+    for (let i=0;i<4;i++){ ribs += `<rect x="-60" y="${-250+i*30}" width="120" height="6" rx="3" fill="#000" opacity=".1"/><rect x="-60" y="${148+i*30}" width="120" height="6" rx="3" fill="#000" opacity=".1"/>`; }
+    return `<svg class="watch" viewBox="${vb}" role="img" aria-label="Montre OCTO POP">
+      <g class="strap">
+        <rect class="f-strap" x="-92" y="-290" width="184" height="170" rx="28"/>
+        <rect class="f-strap" x="-92" y="120" width="184" height="170" rx="28"/>
+        ${ribs}
+        <rect class="f-keeper" x="-70" y="-176" width="22" height="18" rx="4"/><rect class="f-keeper" x="48" y="-176" width="22" height="18" rx="4"/>
+        <rect class="f-keeper" x="-70" y="158" width="22" height="18" rx="4"/><rect class="f-keeper" x="48" y="158" width="22" height="18" rx="4"/>
+      </g>
+      <g class="pocket">
+        <g class="lanyard"><rect class="f-strap" x="-11" y="-300" width="22" height="104" rx="4"/>
+        <line x1="0" y1="-300" x2="0" y2="-200" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="7 6"/></g>
+        <rect class="s-case" x="-27" y="-214" width="54" height="42" rx="15" fill="none" stroke-width="11"/>
+      </g>
+      <g class="crown">
+        <rect class="f-crown" x="-15" y="-190" width="30" height="24" rx="6" stroke="rgba(0,0,0,.25)" stroke-width="2"/>
+        <rect class="f-cased" x="-10" y="-170" width="20" height="10"/>
+      </g>
+      <polygon class="f-case s-case" points="${oct(162)}" stroke-width="22" stroke-linejoin="round"/>
+      <polygon points="${oct(162)}" fill="url(#gloss)" stroke="url(#gloss)" stroke-width="22" stroke-linejoin="round" opacity=".7"/>
+      <polygon class="f-bezel" points="${oct(138)}" stroke-width="12" stroke-linejoin="round"/>
+      <polygon points="${oct(138)}" fill="url(#gloss)" opacity=".55"/>
+      ${screws}
+      <circle r="106" class="f-cased" opacity=".55"/>
+      <circle r="100" class="f-dial"/>
+      <circle r="100" fill="url(#waffle)"/>
+      <g>${ind}</g>
+      <g class="sub" transform="translate(0 48)">
+        <circle r="21" class="f-sub" stroke="rgba(0,0,0,.18)" stroke-width="2"/>
+        <circle r="21" fill="url(#waffle)"/>
+        <line class="h-sub s-cased" x1="0" y1="4" x2="0" y2="-17" stroke="#1B1B2F" stroke-width="2.4" stroke-linecap="round"/>
+        <circle r="3" fill="#1B1B2F"/>
+      </g>
+      <rect class="h-hour f-hand" x="-4.5" y="-54" width="9" height="66" rx="4.5" stroke="rgba(0,0,0,.2)" stroke-width="1"/>
+      <rect class="h-min f-hand" x="-3.5" y="-84" width="7" height="96" rx="3.5" stroke="rgba(0,0,0,.2)" stroke-width="1"/>
+      <g class="h-sec"><line class="s-sec" x1="0" y1="22" x2="0" y2="-92" stroke-width="2.4" stroke-linecap="round"/></g>
+      <circle r="7" class="f-hand"/><circle r="3" class="f-sec"/>
+      <circle r="100" fill="url(#dialShade)" pointer-events="none"/>
+      <g clip-path="url(#dialClip)" pointer-events="none"><path d="M-120 -10 L20 -130 L60 -130 L-80 -10 Z" fill="#fff" opacity=".13"/></g>
+    </svg>`;
+  }
+
+  function shade(hex, amt){
+    const n = parseInt(hex.slice(1),16); let r=n>>16, g=(n>>8)&255, b=n&255;
+    const f = v => Math.max(0, Math.min(255, Math.round(v*(1+amt))));
+    return '#' + [f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+  }
+
+  function applyPalette(svg, p){
+    const s = svg.style;
+    ['case','bezel','dial','hand','sec','strap','keeper','crown'].forEach(k => s.setProperty('--'+k, p[k]));
+    s.setProperty('--cased', shade(p.case, -0.28));
+    s.setProperty('--sub', p.sub || p.dial);
+    for (let k=0;k<8;k++) s.setProperty('--s'+k, Array.isArray(p.screw) ? p.screw[k%p.screw.length] : p.screw);
+    for (let k=0;k<12;k++) s.setProperty('--i'+k, Array.isArray(p.ind) ? p.ind[k%p.ind.length] : p.ind);
+    svg.classList.toggle('has-sub', !!p.sub);
+  }
+  function setMode(svg, mode){ svg.classList.toggle('wrist', mode === 'wrist'); }
+
+  function mount(slot, compact){
+    slot.innerHTML = watchMarkup(compact);
+    const svg = slot.firstElementChild;
+    applyPalette(svg, P[+slot.dataset.palette || 0]);
+    setMode(svg, slot.dataset.mode);
+    return svg;
+  }
+
+  document.querySelectorAll('.watch-slot').forEach(s => mount(s));
+
+  /* ======================= COLLECTION ======================= */
+  const grid = document.getElementById('grid8');
+  P.forEach((p,i) => {
+    const c = document.createElement('button');
+    c.type = 'button'; c.className = 'card rv'; c.style.setProperty('--bg', p.bg); c.style.setProperty('--d', (i%4)*0.07+'s');
+    c.setAttribute('aria-label', 'Essayer le coloris ' + p.name);
+    c.innerHTML = `<span class="n">0${i+1}</span><div class="watch-slot" data-palette="${i}" data-mode="pocket"></div><h3>${p.name}</h3><p>${p.tag}</p>`;
+    grid.appendChild(c);
+    const svg = mount(c.querySelector('.watch-slot'), true);
+    svg.classList.add('no-lanyard');
+    c.addEventListener('click', () => { select(i, true); document.getElementById('coloris').scrollIntoView({behavior:'smooth'}); });
+    c.addEventListener('mouseenter', () => setMode(svg, 'wrist'));
+    c.addEventListener('mouseleave', () => setMode(svg, 'pocket'));
+    tiltOn(c, c, 10);
+  });
+
+  /* ======================= HEURE EN DIRECT ======================= */
+  let hands = [];
+  const collectHands = () => { hands = [...document.querySelectorAll('.watch')].map(w => ({
+    h:w.querySelector('.h-hour'), m:w.querySelector('.h-min'), s:w.querySelector('.h-sec'), sub:w.querySelector('.h-sub')})); };
+  collectHands();
+  const backOut = t => { const c1=2.2, c3=c1+1; return 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2); };
+  function tick(){
+    const d = new Date(), ms = d.getMilliseconds(), s = d.getSeconds(), m = d.getMinutes(), h = d.getHours()%12;
+    const t = Math.min(1, ms/220), sec = (s - 1 + backOut(t)) * 6;
+    const min = (m + s/60) * 6, hr = (h + m/60) * 30;
+    for (const w of hands){
+      w.h && w.h.setAttribute('transform', `rotate(${hr})`);
+      w.m && w.m.setAttribute('transform', `rotate(${min})`);
+      w.s && w.s.setAttribute('transform', `rotate(${sec})`);
+      w.sub && w.sub.setAttribute('transform', `rotate(${sec})`);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* ======================= TILT 3D ======================= */
+  function tiltOn(zone, target, amt){
+    if (matchMedia('(hover:none)').matches) return;
+    zone.addEventListener('pointermove', e => {
+      const r = zone.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      target.style.transform = `perspective(900px) rotateY(${x*amt}deg) rotateX(${-y*amt}deg)`;
+    });
+    zone.addEventListener('pointerleave', () => target.style.transform = '');
+  }
+  const heroTilt = document.getElementById('heroTilt');
+  tiltOn(document.querySelector('.hero'), heroTilt, 22);
+  tiltOn(document.querySelector('.cfg-stage'), document.getElementById('cfgTilt'), 18);
+  // gyroscope (Android) pour le hero
+  window.addEventListener('deviceorientation', e => {
+    if (e.gamma == null || window.scrollY > innerHeight) return;
+    heroTilt.style.transform = `perspective(900px) rotateY(${Math.max(-20,Math.min(20,e.gamma))*.8}deg) rotateX(${Math.max(-20,Math.min(20,(e.beta||0)-45))*-.5}deg)`;
+  });
+
+  /* ======================= BURST ======================= */
+  function burst(x, y, p){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = [p.case, p.bezel, p.dial, ...(Array.isArray(p.screw)?p.screw:[p.screw]), '#14121F'];
+    for (let i=0;i<18;i++){
+      const el = document.createElement('div'); el.className = 'burst';
+      el.style.left = x-8+'px'; el.style.top = y-8+'px'; el.style.background = cols[i%cols.length];
+      const a = Math.random()*Math.PI*2, d = 90 + Math.random()*160, sz = .6+Math.random()*1.2;
+      document.body.appendChild(el);
+      el.animate([
+        {transform:`translate(0,0) scale(${sz}) rotate(0deg)`, opacity:1},
+        {transform:`translate(${Math.cos(a)*d}px, ${Math.sin(a)*d + 60}px) scale(0) rotate(${(Math.random()-.5)*720}deg)`, opacity:1}
+      ], {duration:900+Math.random()*500, easing:'cubic-bezier(.16,1,.3,1)'}).onfinish = () => el.remove();
+    }
+  }
+  let heroIdx = 0;
+  const heroSvg = document.querySelector('#heroTilt .watch');
+  heroSvg.addEventListener('click', e => { heroIdx = (heroIdx+1) % P.length; applyPalette(heroSvg, P[heroIdx]); burst(e.clientX, e.clientY, P[heroIdx]); });
+  // le hero change de couleur tout seul
+  setInterval(() => { if (document.hidden || window.scrollY > innerHeight) return; heroIdx = (heroIdx+1)%P.length; applyPalette(heroSvg, P[heroIdx]); }, 3200);
+
+  /* ======================= CONFIGURATEUR ======================= */
+  const state = {i:0, mode:'pocket', qty:1};
+  const cfgSvg = document.querySelector('#cfgWatch .watch');
+  const sw = document.getElementById('swatches');
+  P.forEach((p,i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'sw'; b.title = p.name; b.setAttribute('aria-label', p.name);
+    b.style.setProperty('--c1', p.case); b.style.setProperty('--c2', p.bezel); b.style.setProperty('--c3', p.dial);
+    b.addEventListener('click', e => { select(i); const r = b.getBoundingClientRect(); burst(r.left+r.width/2, r.top+r.height/2, p); });
+    sw.appendChild(b);
+  });
+  function splitText(el, text){ el.setAttribute('aria-label', text); el.innerHTML = [...text].map((c,i)=>`<span class="ch" aria-hidden="true" style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join(''); }
+  function select(i, fromCard){
+    state.i = i; const p = P[i];
+    applyPalette(cfgSvg, p);
+    document.querySelector('.config').style.setProperty('--tint', p.bg);
+    [...sw.children].forEach((b,k) => b.setAttribute('aria-pressed', k===i));
+    splitText(document.getElementById('cfgName'), p.name);
+    document.getElementById('cfgTag').textContent = p.tag;
+    cfgSvg.classList.remove('bump'); void cfgSvg.getBoundingClientRect(); cfgSvg.classList.add('bump');
+    updateLinks();
+  }
+  const seg = document.getElementById('modeSeg');
+  seg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    state.mode = b.dataset.mode; seg.dataset.v = state.mode;
+    seg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b));
+    setMode(cfgSvg, state.mode); updateLinks();
+  }));
+  const qtyOut = document.getElementById('qty');
+  document.getElementById('qMinus').onclick = () => { state.qty = Math.max(1, state.qty-1); qtyOut.textContent = state.qty; updateLinks(); };
+  document.getElementById('qPlus').onclick  = () => { state.qty = Math.min(50, state.qty+1); qtyOut.textContent = state.qty; updateLinks(); };
+  document.getElementById('price').innerHTML = PRIX ? `Prix : <b>${PRIX}</b>` : 'Prix &amp; livraison : <b>sur WhatsApp</b>';
+
+  function waLink(generic){
+    const p = P[state.i];
+    const msg = generic
+      ? `Bonjour MBC Cargo ! Je suis intéressé(e) par la montre OCTO POP. Quels sont les coloris disponibles et le prix ?`
+      : `Bonjour MBC Cargo ! Je souhaite commander la montre OCTO POP :\n• Coloris : ${p.name}\n• Port : ${state.mode==='wrist'?'Poignet (bracelet)':'Cou (cordon)'}\n• Quantité : ${state.qty}\nMa ville de livraison : `;
+    return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  }
+  function updateLinks(){
+    document.getElementById('waOrder').href = waLink(false);
+    document.getElementById('waFinal').href = waLink(false);
+    document.getElementById('waFloat').href = waLink(true);
+  }
+  select(0);
+
+  /* ======================= STORY (scroll) ======================= */
+  const story = document.getElementById('transformation');
+  const storySvg = document.querySelector('#storyWatch .watch');
+  const steps = [...story.querySelectorAll('.step')], dots = [...story.querySelectorAll('.progress i')];
+  const num = document.getElementById('storyNum');
+  const STAGES = [{pal:1, mode:'pocket'}, {pal:0, mode:'wrist'}, {pal:5, mode:'wrist'}];
+  let stage = -1;
+  function onStory(){
+    const r = story.getBoundingClientRect(), total = r.height - innerHeight;
+    const p = Math.max(0, Math.min(1, -r.top / total));
+    const s = Math.min(2, Math.floor(p*3));
+    if (s !== stage){
+      stage = s;
+      applyPalette(storySvg, P[STAGES[s].pal]); setMode(storySvg, STAGES[s].mode);
+      story.style.setProperty('--story-bg', P[STAGES[s].pal].bg);
+      steps.forEach((el,k) => el.classList.toggle('on', k===s));
+      dots.forEach((el,k) => el.classList.toggle('on', k===s));
+      num.textContent = '0' + (s+1);
+      num.style.transform = 'scale(1.15) rotate(-4deg)'; setTimeout(() => num.style.transform = '', 250);
+    }
+    const local = p*3 - s; // 0..1 dans l'étape
+    const rot = (p - .5) * 34 + Math.sin(local*Math.PI) * (s===1 ? -14 : 6);
+    const sc = .88 + .14*Math.sin(p*Math.PI);
+    storySvg.style.transform = `rotate(${rot}deg) scale(${sc})`;
+  }
+
+  /* ======================= PARALLAX & NAV ======================= */
+  const pars = [...document.querySelectorAll('[data-par]')];
+  const nav = document.getElementById('nav');
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      nav.classList.toggle('solid', scrollY > innerHeight*.6);
+      onStory();
+      for (const el of pars){
+        const r = el.getBoundingClientRect(), c = r.top + r.height/2 - innerHeight/2;
+        if (el.classList.contains('in')) el.style.transform = `translateY(${c * +el.dataset.par}px) rotate(${el.classList.contains('a')?-2:3}deg)`;
+      }
+    });
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ======================= REVEAL + COUNTERS ======================= */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    if (e.target.matches('[data-par]')) setTimeout(() => e.target.style.transition = 'opacity .8s, transform .15s linear', 900);
+  }), {threshold:.15});
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  function countUp(el){
+    const to = +el.dataset.count, t0 = performance.now();
+    const step = t => { const k = Math.min(1,(t-t0)/1100); el.textContent = Math.round(to*(1-Math.pow(1-k,4))); if (k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  /* ======================= MARQUEES / SPLIT / LOADER ======================= */
+  document.querySelectorAll('[data-mq]').forEach(t => {
+    const items = t.dataset.mq.split('|').map(s => `<span>${s}</span>`).join('');
+    t.innerHTML = items.repeat(4) + items.repeat(4);
+  });
+  document.querySelectorAll('[data-split]').forEach(h => {
+    let i = 0;
+    h.innerHTML = h.textContent.split(' ').map(w => `<span class="w">${[...w].map(c => `<span class="ch" aria-hidden="true" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' ');
+  });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const finish = () => { document.getElementById('loader').classList.add('done'); document.body.classList.add('ready'); };
+  if (document.readyState === 'complete') setTimeout(finish, 900);
+  else addEventListener('load', () => setTimeout(finish, 700));
+  setTimeout(finish, 2500); // sécurité
+})();
+</script>
+</body>
+</html>
