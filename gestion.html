@@ -210,30 +210,30 @@
     .invoice-sheet, .invoice-sheet *{visibility:visible;}
     .invoice-sheet{position:absolute;top:0;left:0;width:100%;}
   }
-  .label-sheet{background:#fff;color:#000;border:2px solid #000;border-radius:6px;max-width:520px;margin:0 auto;padding:18px;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
-  .label-sheet .lbl-tape{font-size:.7rem;color:#555;text-align:center;border-bottom:1px dashed #999;padding-bottom:6px;margin-bottom:12px;}
+  .label-sheet{background:#fff;color:#000;border:1px solid #000;width:4in;height:6in;margin:0 auto;padding:.18in;box-sizing:border-box;overflow:hidden;font-family:Arial,Helvetica,sans-serif;font-size:11px;}
+  .label-sheet .lbl-tape{display:none;}
   .label-sheet .lbl-k{font-size:.7rem;color:#555;letter-spacing:.05em;}
-  .label-sheet .lbl-nom{font-size:1.15rem;font-weight:700;margin-bottom:4px;}
+  .label-sheet .lbl-nom{font-size:1rem;font-weight:700;margin-bottom:3px;}
   .label-sheet .lbl-line{font-size:.95rem;}
   .label-sheet .lbl-head{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;}
   .label-sheet .lbl-dest{flex:1;}
   .label-sheet .lbl-exp{width:42%;border:1.5px solid #000;padding:8px;box-sizing:border-box;}
   .label-sheet .lbl-box{border:1.5px solid #000;padding:10px;margin-top:12px;}
-  .label-sheet .lbl-track{font-size:1.35rem;font-weight:700;margin:4px 0;}
+  .label-sheet .lbl-track{font-size:1.1rem;font-weight:700;margin:3px 0;}
   .label-sheet .lbl-badges{display:flex;gap:8px;margin-top:12px;}
   .label-sheet .lbl-badges span{padding:7px 12px;font-weight:700;background:#0f1a2b;color:#fff;}
   .label-sheet .lbl-badges .lbl-dest-badge{background:#e8a33d;color:#0c0c0d;}
   .label-sheet .lbl-codes{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;}
   .label-sheet .lbl-codes svg{max-width:100%;height:auto;}
-  .label-sheet .lbl-qr{width:110px;flex:none;}
+  .label-sheet .lbl-qr{width:1.1in;flex:none;}
   .label-sheet .lbl-bar{flex:1;}
   .label-sheet .lbl-foot{font-size:.8rem;color:#333;text-align:center;margin-top:8px;}
   .label-actions{display:flex;gap:8px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
   @media print{
-    @page{size:A4;margin:0;}
+    @page{size:4in 6in;margin:0;}
     body *{visibility:hidden;}
     .label-sheet, .label-sheet *{visibility:visible;}
-    .label-sheet{position:absolute;top:0;left:0;width:190mm;min-height:277mm;max-width:none;margin:0;padding:10mm;border-radius:0;box-sizing:border-box;}
+    .label-sheet{position:absolute;top:0;left:0;width:4in;height:6in;margin:0;padding:.18in;border:none;box-sizing:border-box;}
   }
   .thumb{width:54px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--border);}
   .notes-list{margin-top:8px;display:flex;flex-direction:column;gap:6px;}
