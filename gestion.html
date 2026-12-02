@@ -1584,9 +1584,23 @@ function labelHtml(shipmentId){
     <div class="lbl-foot">${etiqEsc(s.trackingNumber)} · ${retour ? "Ouagadougou → Montréal" : "Montréal → Ouagadougou"}</div>
   </div>
   <div class="label-actions no-print">
-    <button class="btn" style="max-width:220px;" onclick="window.print()">Imprimer l'étiquette</button>
+    <button class="btn" style="max-width:220px;" onclick="ouvrirEtiquette()">Imprimer l'étiquette</button>
   </div>
   `;
+}
+
+// Ouvre l'étiquette dans une page séparée : sur iPhone (app installée), cette page
+// a le bouton Partager / Imprimer, contrairement à l'app en plein écran.
+function ouvrirEtiquette(){
+  const sheet = document.getElementById("label-print-area");
+  if(!sheet) return;
+  const css = [...document.querySelectorAll("style")].map(s => s.textContent).join("\n");
+  const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Étiquette MBC Cargo</title><style>${css}</style></head>
+    <body style="background:#fff;margin:0;padding:12px;">${sheet.outerHTML}</body></html>`;
+  const url = URL.createObjectURL(new Blob([html], {type: "text/html"}));
+  window.open(url, "_blank");
 }
 
 /* --- FACTURES --- */
