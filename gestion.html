@@ -713,6 +713,7 @@ async function addPaidRequest({clientName, phone, freightType, amount, weight, r
   };
   state.pendingRequests.push(pending);
   saveState();
+  return shipment.id;
 }
 
 function markLinkSent(pendingId){
@@ -1883,7 +1884,11 @@ function handleClick(action, el){
       const rate = document.getElementById("np-rate").value;
       const notes = document.getElementById("np-notes").value.trim();
       if(!clientName || !phone || !amount) { alert("Merci de remplir tous les champs."); return; }
-      addPaidRequest({clientName, phone, freightType, amount, weight, rate, notes}).catch(trackingError);
+      addPaidRequest({clientName, phone, freightType, amount, weight, rate, notes}).then(shipmentId => {
+        selectedLabelId = shipmentId;
+        activeTab = "suivi";
+        render();
+      }).catch(trackingError);
       break;
     }
     case "add-shipment-assistant": {
