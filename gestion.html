@@ -467,10 +467,14 @@ function yymm(d){
   return yy+mm;
 }
 
-function nextTrackingNumber(){
-  const prefix = "MBC-" + yymm();
-  const countThisMonth = state.shipments.filter(s => s.trackingNumber.startsWith(prefix)).length;
-  return prefix + "-" + pad4(countThisMonth + 1);
+// Le serveur réserve le numéro : deux appareils ne peuvent jamais obtenir le même.
+// Le plancher (nombre de colis connus ici) évite de repartir de zéro si le compteur serveur est absent.
+async function reserveTrackingNumber(){
+  const ym = yymm();
+  const floor = state.shipments.filter(s => s.trackingNumber.startsWith("MBC-" + ym)).length;
+  const r = await api("nextTracking", {ym, floor, token});
+  if(!r || !r.ok || !r.trackingNumber) throw new Error("numéro de suivi non réservé");
+  return r.trackingNumber;
 }
 
 function nextInvoiceNumber(){
@@ -601,6 +605,10 @@ function findOrCreateClient({name, phone, city}){
   return c;
 }
 
+function trackingError(){
+  alert("Impossible de générer le numéro de suivi (connexion ?). Le colis n'a pas été enregistré : réessaie.");
+}
+
 /* ---------------- ACTIONS: ADMIN — DEVIS & PAIEMENT ---------------- */
 
 function genCode(){
@@ -623,12 +631,13 @@ function onSuiviSearch(val){
   render();
 }
 
-function addShipmentByAssistant({clientName, phone, city, freightType, weight, notes}){
+async function addShipmentByAssistant({clientName, phone, city, freightType, weight, notes}){
   const client = findOrCreateClient({name: clientName, phone, city});
+  const trackingNumber = await reserveTrackingNumber();
 
   const shipment = {
     id: uid("ship"),
-    trackingNumber: nextTrackingNumber(),
+    trackingNumber,
     clientId: client.id,
     freightType,
     description: notes || "",
@@ -657,14 +666,15 @@ function addShipmentByAssistant({clientName, phone, city, freightType, weight, n
   return pending;
 }
 
-function addPaidRequest({clientName, phone, freightType, amount, weight, rate, notes}){
+async function addPaidRequest({clientName, phone, freightType, amount, weight, rate, notes}){
   const client = findOrCreateClient({name: clientName, phone});
+  const trackingNumber = await reserveTrackingNumber();
 
   // Le colis doit apparaître dans Suivi dès l'enregistrement du paiement —
   // on ne dépend plus du client pour créer l'entrée.
   const shipment = {
     id: uid("ship"),
-    trackingNumber: nextTrackingNumber(),
+    trackingNumber,
     clientId: client.id,
     freightType,
     description: "",
@@ -1873,7 +1883,7 @@ function handleClick(action, el){
       const rate = document.getElementById("np-rate").value;
       const notes = document.getElementById("np-notes").value.trim();
       if(!clientName || !phone || !amount) { alert("Merci de remplir tous les champs."); return; }
-      addPaidRequest({clientName, phone, freightType, amount, weight, rate, notes});
+      addPaidRequest({clientName, phone, freightType, amount, weight, rate, notes}).catch(trackingError);
       break;
     }
     case "add-shipment-assistant": {
@@ -1883,10 +1893,11 @@ function handleClick(action, el){
       const weight = document.getElementById("ns-weight").value;
       const notes = document.getElementById("ns-notes").value.trim();
       if(!clientName || !phone) { alert("Merci de remplir au moins le nom et le téléphone."); return; }
-      const pending = addShipmentByAssistant({clientName, phone, freightType, weight, notes});
-      selectedLabelId = pending.shipmentId;
-      activeTab = "suivi";
-      render();
+      addShipmentByAssistant({clientName, phone, freightType, weight, notes}).then(pending => {
+        selectedLabelId = pending.shipmentId;
+        activeTab = "suivi";
+        render();
+      }).catch(trackingError);
       break;
     }
     case "send-link": markLinkSent(el.dataset.id); break;
